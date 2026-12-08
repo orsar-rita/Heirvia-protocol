@@ -10,3 +10,4 @@ export type {
   UseWalletResult,
   WalletConnectionDialogProps,
 } from './hooks';
+export { useProtocolWill } from './useProtocolWill';

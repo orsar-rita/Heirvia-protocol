@@ -1,11 +1,12 @@
+// @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import { useLegacyHeirviaClient } from './hooks';
 
 const createClient = vi.fn((options: unknown) => ({ options }));
 
-vi.mock('../client', () => ({
-  LegacyHeirviaClient: vi.fn().mockImplementation((options: unknown) => createClient(options)),
+vi.mock('../LegacyHeirviaClient', () => ({
+  LegacyHeirviaClient: class { constructor(options: unknown) { createClient(options); } destroy() {} },
 }));
 
 describe('useLegacyHeirviaClient', () => {

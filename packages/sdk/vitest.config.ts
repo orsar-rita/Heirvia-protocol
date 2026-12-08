@@ -5,7 +5,7 @@ export default defineConfig({
     environment: 'node',
     globals: true,
     testTimeout: 30000,
-    exclude: ['src/react/**/*.test.tsx', 'node_modules/**'],
+    exclude: ['node_modules/**', 'dist/**'],
     setupFiles: ['./vitest.setup.ts'],
     coverage: {
       provider: 'v8',
