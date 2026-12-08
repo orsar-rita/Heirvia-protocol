@@ -97,7 +97,6 @@ mod batch_atomicity;
 pub mod fuzz_harness;
 /// Resource-cost profile for every public entry point. Measurement rather
 /// than assertion — see the module docs for how to read the numbers.
-#[cfg(test)]
 // mod profile; // TODO: InvocationResources API changed in soroban-sdk v28
 #[cfg(test)]
 mod fuzz_test;
@@ -318,7 +317,6 @@ mod issue_372_test;
 /// defined, a compile error fixed alongside these tests.
 #[cfg(test)]
 mod audit_protocol_stats_test;
-#[cfg(test)]
 // mod archive_will_test; // TODO: ContractEvents API changed
 #[cfg(test)]
 mod batch_create_test;
@@ -400,7 +398,6 @@ mod issue_501_test;
 #[cfg(test)]
 mod issue_729_test;
 mod migration_rules;
-#[cfg(test)]
 // mod migrate_will_test; // TODO: ContractEvents API
 #[cfg(test)]
 mod protocol_stats_test;
@@ -426,8 +423,9 @@ mod bounty_rounding;
 mod deadline_precision;
 #[cfg(test)]
 mod issue_531_534_test;
-#[cfg(test)]
 // mod issue_486_489_test; // TODO: ContractEvents API
+#[cfg(test)]
+mod guardian_vote_expiry_test;
 #[cfg(test)]
 mod issue_572_575_test;
 #[cfg(test)]
@@ -435,12 +433,9 @@ mod issue_628_test;
 #[cfg(test)]
 mod issue_630_test;
 #[cfg(test)]
-mod guardian_vote_expiry_test;
-#[cfg(test)]
 mod property_invariants_test;
 #[cfg(test)]
 mod test_rdj_savyy;
-#[cfg(test)]
 // mod uncovered_entrypoints_test; // TODO: ContractEvents API
 #[cfg(test)]
 mod update_will_settings_test;
