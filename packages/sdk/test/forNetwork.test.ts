@@ -32,13 +32,8 @@ import { WillStatus } from '../src/types';
 // ---------------------------------------------------------------------------
 
 describe('LegacyHeirviaClient.forNetwork()', () => {
-  it('constructs a testnet client using the default contract id', () => {
-    const client = LegacyHeirviaClient.forNetwork('testnet');
-    expect(client).toBeInstanceOf(LegacyHeirviaClient);
-    // Verify the default contract id was used by inspecting the internal
-    // contract object.
-    const contractId = (client as unknown as { contract: { contractId: () => string } }).contract.contractId();
-    expect(contractId).toBe(DEFAULT_CONTRACT_IDS.testnet);
+  it('requires an explicit testnet contract when no deployment is recorded', () => {
+    expect(() => LegacyHeirviaClient.forNetwork('testnet')).toThrow(/No default contract address/);
   });
 
   it('accepts an explicit contractId override that supersedes the default', () => {
@@ -50,7 +45,7 @@ describe('LegacyHeirviaClient.forNetwork()', () => {
   });
 
   it('passes additional overrides (e.g. timeoutMs) through to the constructor', () => {
-    const client = LegacyHeirviaClient.forNetwork('testnet', { timeoutMs: 5_000 });
+    const client = LegacyHeirviaClient.forNetwork('testnet', { timeoutMs: 5_000, contractId: 'CCUFS2KK3DXQRGN3EG6OJ55PQ3BXJV3TSEL5MNXLMZWDFHX5DTUUI66M' });
     expect(client).toBeInstanceOf(LegacyHeirviaClient);
     expect((client as unknown as { timeoutMs: number }).timeoutMs).toBe(5_000);
   });

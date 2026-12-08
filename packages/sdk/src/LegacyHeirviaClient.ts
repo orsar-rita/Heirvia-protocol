@@ -196,7 +196,7 @@ export type HeirviaNetwork = 'testnet' | 'mainnet';
  * @see https://github.com/SoroWill/sorowill-contracts/tree/main/deployments
  */
 export const DEFAULT_CONTRACT_IDS: Record<HeirviaNetwork, string> = {
-  testnet: 'CA3D5KRYM6CB7OWQ6TWYRR3Z4T7GNZLKERYNZGGA5SOAOPIFY6YQGAXE',
+  testnet: '',
   // Mainnet is not yet deployed. This placeholder will be replaced when the
   // mainnet contract is live. Calling forNetwork('mainnet') before that happens
   // will throw an error so misconfiguration is caught early.
@@ -2227,7 +2227,7 @@ export class LegacyHeirviaClient {
     // Use the testnet default contract id as a valid placeholder; tests that
     // exercise contract-id validation should pass their own value.
     const contractId =
-      overrides.contractId ?? DEFAULT_CONTRACT_IDS.testnet;
+      overrides.contractId ?? 'CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABSC4';
 
     return new LegacyHeirviaClient({
       network,
