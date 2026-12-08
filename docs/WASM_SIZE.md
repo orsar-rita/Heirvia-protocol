@@ -31,12 +31,12 @@ reasoning above so future changes don't regress it silently.
 ## Measuring the binary size
 
 ```bash
-cargo build -p will --release --target wasm32v1-none
-ls -la target/wasm32v1-none/release/will.wasm
+cargo build -p heirvia-will --release --target wasm32v1-none
+ls -la target/wasm32v1-none/release/heirvia_will.wasm
 
 # For a size breakdown by symbol/section (optional, requires `twiggy`):
 cargo install twiggy
-twiggy top target/wasm32v1-none/release/will.wasm | head -30
+twiggy top target/wasm32v1-none/release/heirvia_will.wasm | head -30
 ```
 
 When changing `[profile.release]` in a future PR, record the before/after

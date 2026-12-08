@@ -1,6 +1,6 @@
 # Security Audit Checklist
 
-This checklist is the working list for reviewing the SoroWill contract before
+This checklist is the working list for reviewing the Heirvia Protocol contract before
 mainnet deployment and before any change that alters observable behaviour (see
 the staleness note in [`SECURITY-REVIEW.md`](./SECURITY-REVIEW.md)). It tracks
 the audit status, the risks already known, and the mitigation for each.

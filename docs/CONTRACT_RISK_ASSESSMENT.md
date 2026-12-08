@@ -122,4 +122,4 @@ the reproduction and relevant regression results. Only then may the record
 use residual 1 × 4 = 4, Low, with an explanation of the reduced likelihood and
 maintainer sign-off. The original High finding still needs verified remediation
 before deployment. These numbers illustrate the method; they do not assess any
-current SoroWill implementation.
+current Heirvia Protocol implementation.

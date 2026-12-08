@@ -1,4 +1,4 @@
-# Fuzzing SoroWill
+# Fuzzing Heirvia Protocol
 
 The contract is fuzzed at two depths, both driving the same harness
 ([`contracts/will/src/fuzz_harness.rs`](../contracts/will/src/fuzz_harness.rs)):
@@ -102,13 +102,13 @@ No extra tooling; it is part of the normal test run.
 
 ```sh
 cargo test                                  # everything
-cargo test --package will fuzz_test         # just the fuzzing suite
+cargo test --package heirvia-will fuzz_test         # just the fuzzing suite
 ```
 
 To explore harder than the default 48 cases per property:
 
 ```sh
-PROPTEST_CASES=5000 cargo test --package will fuzz_test -- --nocapture
+PROPTEST_CASES=5000 cargo test --package heirvia-will fuzz_test -- --nocapture
 ```
 
 A failing case is written to `contracts/will/proptest-regressions/` and replayed

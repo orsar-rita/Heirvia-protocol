@@ -1,6 +1,6 @@
 # Contract execution profile
 
-Run `cargo test -p will --test benchmarks -- --nocapture` to print CPU
+Run `cargo test -p heirvia-will --test benchmarks -- --nocapture` to print CPU
 instructions, read and write counts, bytes written, and fee estimates for
 every public will function. The test checks that each public entry point
 appears in the report. It uses a ten-beneficiary will, two guardians, and a

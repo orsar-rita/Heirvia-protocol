@@ -1,4 +1,4 @@
-# Contributing to sorowill-contracts
+# Contributing to Heirvia Protocol
 
 This repo participates in the **Stellar Wave Program** on [Drips](https://drips.network/wave). Contribution work is tied to issues that maintainers tag for an active Wave, and contributors earn rewards proportional to the Points assigned to the issues they resolve.
 
@@ -200,14 +200,14 @@ add a test, not a build failure.
 
 ```sh
 cargo install cargo-mutants --locked
-cargo mutants --package will
+cargo mutants --package heirvia-will
 ```
 
 This takes a while: cargo-mutants recompiles and reruns the test suite once
 per candidate mutation. To scope a run while iterating on a single file:
 
 ```sh
-cargo mutants --package will --file contracts/will/src/storage.rs
+cargo mutants --package heirvia-will --file contracts/will/src/storage.rs
 ```
 
 Results are written to `mutants.out/` (or wherever `--output` poi

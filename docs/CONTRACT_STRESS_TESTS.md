@@ -1,6 +1,6 @@
 # Contract stress tests
 
-Run `cargo test -p will --test stress -- --nocapture`.
+Run `cargo test -p heirvia-will --test stress -- --nocapture`.
 
 | Scenario | Limit exercised |
 | --- | --- |

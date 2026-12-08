@@ -1,6 +1,6 @@
 # Security Policy
 
-The SoroWill team takes the security of our smart contracts and protocol infrastructure seriously. As a protocol managing trustless inheritance and user funds on Stellar Soroban, we encourage responsible disclosure of any security vulnerabilities.
+The Heirvia Protocol team takes the security of our smart contracts and protocol infrastructure seriously. As a protocol managing trustless inheritance and user funds on Stellar Soroban, we encourage responsible disclosure of any security vulnerabilities.
 
 ---
 
@@ -11,7 +11,6 @@ Only the latest code on the `main` branch and currently active deployments are a
 | Version / Deployment | Supported | Notes |
 | -------------------- | --------- | ----- |
 | `main` branch        | :white_check_mark: | Primary codebase |
-| Stellar Testnet      | :white_check_mark: | Deployed contract ID in [`deployments/testnet.json`](./deployments/testnet.json) |
 | Older releases/tags  | :x: | Unsupported |
 
 ---
@@ -26,9 +25,7 @@ If you discover a security vulnerability, please report it privately using one o
    - Navigate to the [Security Advisories](https://github.com/SoroWill/sorowill-contracts/security/advisories) tab of the repository.
    - Click **"Report a vulnerability"** to submit a confidential report directly to the maintainers.
 
-2. **Email Disclosure**:
-   - If Private Vulnerability Reporting is unavailable, send your findings to `security@sorowill.org`.
-   - Include a detailed description of the vulnerability, steps or proof-of-concept (PoC) code to reproduce it, and the potential impact on user funds or contract execution.
+Include the affected revision, impact and steps for reproducing the finding privately.
 
 ### Expected Response SLAs
 
@@ -136,7 +133,7 @@ Each finding above is tracked to closure. A finding may only be marked `Verified
 A completed audit is summarized using the template below and stored alongside the release.
 
 ```
-# SoroWill Contract Audit Report
+# Heirvia Protocol Contract Audit Report
 
 - Audit date:        YYYY-MM-DD
 - Auditor(s):        <names / firm>
