@@ -23,7 +23,9 @@ stateDiagram-v2
     Active --> Released: guardian release quorum
     PendingConfirmation --> Cancelled: owner cancels
     Active --> Cancelled: owner cancels
-    Released --> Settled: close or archive when eligible
+    Released --> Settled: owner closes
+    Released --> [*]: archive record
+    Cancelled --> [*]: archive record
 ```
 
 ## Architecture

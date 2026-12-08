@@ -7,7 +7,7 @@ profile tuning for the `will` contract and how to measure its effect.
 
 ## Size budget
 
-The compiled `will.wasm` release binary MUST NOT exceed **150,000 bytes** (150 KB). CI automatically enforces this budget on every commit and pull request.
+The full release WASM contains embedded contract documentation. Use `heirvia_will.deploy.wasm` for deployment. The build removes only schema documentation strings and compares every decoded schema entry with the original. The integration host exercises the deployment artifact under its code-entry limit.
 
 ## Current release profile
 
@@ -31,8 +31,8 @@ reasoning above so future changes don't regress it silently.
 ## Measuring the binary size
 
 ```bash
-cargo build -p heirvia-will --release --target wasm32v1-none
-ls -la target/wasm32v1-none/release/heirvia_will.wasm
+just contracts-build
+wc -c target/wasm32v1-none/release/heirvia_will*.wasm
 
 # For a size breakdown by symbol/section (optional, requires `twiggy`):
 cargo install twiggy
@@ -55,7 +55,7 @@ Profile changes must not change contract behavior. After any
 ```bash
 cargo test --workspace
 cargo clippy --all-targets -- -D warnings
-cargo build --workspace --release --target wasm32v1-none
+just integration-host
 ```
 
 All three must pass exactly as they did before the change — a smaller
