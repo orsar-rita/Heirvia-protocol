@@ -8,3 +8,4 @@ export * from './adapters';
 export { FreighterWalletAdapter, WalletConnectWalletAdapter, MultisigWalletAdapter } from './wallet';
 export type { WalletAdapter } from './wallet';
 export { walletOptions } from './protocolWallet';
+export { decodeProtocolEvent, contractErrorName } from './protocolEvents';
