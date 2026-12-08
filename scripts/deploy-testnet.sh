@@ -39,9 +39,11 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
+DEPLOY_IDENTITY="${HEIRVIA_DEPLOY_IDENTITY:-${DEPLOY_IDENTITY:-}}"
 : "${DEPLOY_IDENTITY:?Set DEPLOY_IDENTITY to a funded stellar-cli identity name, e.g. DEPLOY_IDENTITY=deployer ./scripts/deploy-testnet.sh}"
-NETWORK="${NETWORK:-testnet}"
-RPC_URL="${RPC_URL:-https://soroban-testnet.stellar.org}"
+NETWORK="${HEIRVIA_NETWORK:-${NETWORK:-testnet}}"
+if [[ "$NETWORK" != testnet ]]; then echo "Expected testnet for the testnet manifest" >&2; exit 2; fi
+RPC_URL="${HEIRVIA_RPC_URL:-${RPC_URL:-https://soroban-testnet.stellar.org}}"
 WASM_PATH="target/wasm32v1-none/release/heirvia_will.deploy.wasm"
 OUTPUT_FILE="deployments/testnet.json"
 LIB_RS="contracts/will/src/lib.rs"

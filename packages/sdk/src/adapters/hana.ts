@@ -37,4 +37,3 @@ export class HanaWalletAdapter extends InjectedWalletAdapter {
     super(provider);
   }
 }
-

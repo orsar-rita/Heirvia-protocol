@@ -2224,7 +2224,7 @@ export class LegacyHeirviaClient {
     } = {},
   ): LegacyHeirviaClient {
     const network: HeirviaNetwork = overrides.network ?? 'testnet';
-    // Use the testnet default contract id as a valid placeholder; tests that
+    // Use an unassigned contract address for the test client; tests that
     // exercise contract-id validation should pass their own value.
     const contractId =
       overrides.contractId ?? 'CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABSC4';

@@ -7,4 +7,3 @@ export type { InjectedWalletProvider } from './injected';
 export type { LedgerStellarApp, LedgerTransport, LedgerWalletAdapterOptions } from './ledger';
 export type { LobstrSessionClient, LobstrWalletAdapterOptions } from './lobstr';
 export type { SignTransactionOptions, WalletAdapter, WalletConnection } from './types';
-

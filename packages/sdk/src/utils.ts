@@ -722,7 +722,7 @@ export interface NextActionableStateOptions {
  * Computes {@link NextActionableState} for `will` from the perspective of
  * `connectedAddress`. Only the owner may check in, cancel, or emergency
  * check in; triggering and releasing are permissionless once their
- * on-chain preconditions are met; and guardians may vote for 
+ * on-chain preconditions are met; and guardians may vote for
 
 /* … truncated 3004 chars — edit only what you need near the top … */
 
@@ -745,7 +745,7 @@ export function getNextActionableState(
   // Compute check-in deadline from last check-in
   const nextCheckinDeadline = will.lastCheckin.getTime() + will.checkinPeriodDays * 86_400_000;
   const isCheckinOverdue = isActive && nextCheckinDeadline < now;
-  
+
   return {
     canCheckIn: isOwner && isActive && !isCheckinOverdue,
     canTrigger: isCheckinOverdue && !isTriggered,

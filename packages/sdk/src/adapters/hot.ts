@@ -39,4 +39,3 @@ export class HotWalletAdapter extends InjectedWalletAdapter {
     super(provider);
   }
 }
-

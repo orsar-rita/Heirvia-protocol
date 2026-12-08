@@ -107,7 +107,7 @@ export function matchesEventFilter(event: WillEvent, filter: EventFilter): boole
 /**
  * Known Heirvia event types that can be subscribed to.
  */
-export const SORO_WILL_EVENT_TYPES = [
+export const HEIRVIA_EVENT_TYPES = [
   'willCreated',
   'willUpdated',
   'willClaimed',
@@ -115,7 +115,7 @@ export const SORO_WILL_EVENT_TYPES = [
   'willExecuted',
 ] as const;
 
-export type HeirviaEventType = (typeof SORO_WILL_EVENT_TYPES)[number];
+export type HeirviaEventType = (typeof HEIRVIA_EVENT_TYPES)[number];
 
 /**
  * Error thrown when an unknown event type is passed to addEventListener.
@@ -125,7 +125,7 @@ export class EventTypeError extends Error {
 
   constructor(eventType: string) {
     super(
-      `Unknown event type: "${eventType}". Supported event types are: ${SORO_WILL_EVENT_TYPES.join(
+      `Unknown event type: "${eventType}". Supported event types are: ${HEIRVIA_EVENT_TYPES.join(
         ', ',
       )}.`,
     );
@@ -135,7 +135,7 @@ export class EventTypeError extends Error {
 }
 
 function isKnownEventType(eventType: string): eventType is HeirviaEventType {
-  return (SORO_WILL_EVENT_TYPES as readonly string[]).includes(eventType);
+  return (HEIRVIA_EVENT_TYPES as readonly string[]).includes(eventType);
 }
 
 /**
