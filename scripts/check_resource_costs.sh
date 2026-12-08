@@ -22,7 +22,7 @@ extract_table() {
 }
 
 echo "Running the resource-cost profile..."
-profile_output="$(cargo test -p will --lib profile -- --nocapture 2>&1)"
+profile_output="$(cargo test -p heirvia-will --lib profile -- --nocapture 2>&1)"
 
 generated_table="$(printf '%s\n' "$profile_output" | extract_table)"
 committed_table="$(extract_table < docs/RESOURCE_COSTS.md)"
@@ -35,7 +35,7 @@ fi
 
 if [ "$generated_table" != "$committed_table" ]; then
   echo "Resource costs have drifted from docs/RESOURCE_COSTS.md." >&2
-  echo "Re-run 'cargo test -p will --lib profile -- --nocapture' and update" >&2
+  echo "Re-run 'cargo test -p heirvia-will --lib profile -- --nocapture' and update" >&2
   echo "the '## Current profile' table with the new numbers." >&2
   echo >&2
   echo "--- committed ---" >&2

@@ -26,7 +26,7 @@ cd "$ROOT_DIR"
 
 NETWORK="local"
 IDENTITY="integration-test"
-WASM_PATH="target/wasm32v1-none/release/will.wasm"
+WASM_PATH="target/wasm32v1-none/release/heirvia_will.wasm"
 
 log() {
   printf '\n\033[1;34m[integration]\033[0m %s\n' "$1"
@@ -39,7 +39,7 @@ cleanup() {
 trap cleanup EXIT
 
 log "Building contract for wasm32v1-none (release)"
-stellar contract build --package will --locked
+stellar contract build --package heirvia-will --locked
 
 if [ ! -f "$WASM_PATH" ]; then
   echo "Expected wasm artifact not found at $WASM_PATH" >&2
@@ -55,7 +55,7 @@ stellar keys generate "$IDENTITY" --network "$NETWORK" --fund --overwrite
 
 OWNER_ADDR="$(stellar keys address "$IDENTITY")"
 
-log "Deploying will.wasm to $NETWORK"
+log "Deploying heirvia_will.wasm to $NETWORK"
 CONTRACT_ID="$(stellar contract deploy \
   --wasm "$WASM_PATH" \
   --source "$IDENTITY" \

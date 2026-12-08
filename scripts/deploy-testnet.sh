@@ -42,7 +42,7 @@ cd "$ROOT_DIR"
 : "${DEPLOY_IDENTITY:?Set DEPLOY_IDENTITY to a funded stellar-cli identity name, e.g. DEPLOY_IDENTITY=deployer ./scripts/deploy-testnet.sh}"
 NETWORK="${NETWORK:-testnet}"
 RPC_URL="${RPC_URL:-https://soroban-testnet.stellar.org}"
-WASM_PATH="target/wasm32v1-none/release/will.wasm"
+WASM_PATH="target/wasm32v1-none/release/heirvia_will.wasm"
 OUTPUT_FILE="deployments/testnet.json"
 LIB_RS="contracts/will/src/lib.rs"
 
@@ -56,7 +56,7 @@ echo "==> Checking CONTRACT_VERSION is consistent with Cargo.toml before buildin
 "$ROOT_DIR/.github/scripts/check-contract-version.sh"
 
 echo "==> Building contract for wasm32v1-none (release)"
-stellar contract build --package will --locked
+stellar contract build --package heirvia-will --locked
 
 if [[ ! -f "$WASM_PATH" ]]; then
   echo "error: expected wasm artifact at $WASM_PATH, but it was not produced" >&2

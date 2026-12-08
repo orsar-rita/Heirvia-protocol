@@ -30,14 +30,14 @@ elif [[ -n "${1:-}" ]]; then
 fi
 
 version="$(cargo metadata --no-deps --format-version 1 \
-  | jq -r '.packages[] | select(.name=="will") | .version')"
+  | jq -r '.packages[] | select(.name=="heirvia-will") | .version')"
 
-wasm_path="${CARGO_TARGET_DIR:-target}/wasm32v1-none/release/will.wasm"
+wasm_path="${CARGO_TARGET_DIR:-target}/wasm32v1-none/release/heirvia_will.wasm"
 out_path="spec/will-v${version}.json"
 stellar_bin="${STELLAR_BIN:-stellar}"
 
 echo "Building will contract (release, wasm32v1-none)..."
-"${stellar_bin}" contract build --package will --locked
+"${stellar_bin}" contract build --package heirvia-will --locked
 
 if [[ "${check_mode}" -eq 0 ]]; then
   echo "Exporting spec to ${out_path}..."
