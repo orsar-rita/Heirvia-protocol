@@ -10,20 +10,18 @@
 //! Any change to the `create_will` parameter names, types, or order causes
 //! the macro to emit a different XDR blob, which will differ from the fixture
 //! and fail this test. This surfaces schema drift between the contract and any
-//! SDK or client that encodes `create_will` arguments independently
-//! (e.g. sorowill-sdk — see companion spec-drift-check in sorowill-sdk#101).
+//! SDK or client that encodes `create_will` arguments independently.
 //!
 //! # Updating the fixture
 //!
 //! When you intentionally change the `create_will` signature, run:
 //!
 //! ```text
-//! cargo test -p heirvia-will --lib test_spec_fixture_create_will_update -- --nocapture
+//! cargo test -p heirvia-will --lib test_spec_fixture_create_will_update -- --ignored --nocapture
 //! ```
 //!
 //! That test prints the new hex and writes it into the fixture file. Commit
-//! both the code change and the updated fixture in the same PR. Coordinate
-//! with the SDK repo (sorowill-sdk#101) so both sides stay in sync.
+//! both the code change and the updated fixture in the same PR.
 
 #![cfg(test)]
 
@@ -48,10 +46,6 @@ const FIXTURE_PATH: &str = concat!(
 const SPEC_XDR: &[u8] = &WillContract::spec_xdr_create_will();
 
 /// Verifies that the live spec matches the checked-in fixture.
-///
-/// If the fixture contains `"GENERATE"`, it is treated as uninitialised and
-/// this test writes the current encoding into it (first-run bootstrap), then
-/// passes. On every subsequent run the fixture is compared byte-for-byte.
 #[test]
 fn test_spec_fixture_create_will() {
     let current_hex = to_hex(SPEC_XDR);
@@ -67,25 +61,18 @@ fn test_spec_fixture_create_will() {
         .trim()
         .to_owned();
 
-    if fixture_hex == "GENERATE" {
-        // First-run bootstrap: write the current encoding into the fixture.
-        write_fixture(&current_hex);
-        println!("create_will spec fixture initialised:\n{current_hex}");
-        return;
-    }
-
     assert_eq!(
         current_hex, fixture_hex,
         "\ncreate_will XDR spec has changed — the contract's API no longer matches \
          the checked-in fixture.\n\
          \n\
          If this change is intentional, run:\n\
-         \n  cargo test -p heirvia-will --lib test_spec_fixture_create_will_update -- --nocapture\n\
+         \n  cargo test -p heirvia-will --lib test_spec_fixture_create_will_update -- --ignored --nocapture\n\
          \n\
          to update the fixture, then commit the updated \
          src/fixtures/create_will_spec.txt alongside your code change.\n\
          \n\
-         Also coordinate with sorowill-sdk#101 so the SDK's expected encoding \
+         Regenerate the SDK bindings so the expected encoding \
          is updated in the same release window.\n"
     );
 }
@@ -94,9 +81,10 @@ fn test_spec_fixture_create_will() {
 /// explicitly after an intentional signature change to regenerate the fixture:
 ///
 /// ```text
-/// cargo test -p heirvia-will --lib test_spec_fixture_create_will_update -- --nocapture
+/// cargo test -p heirvia-will --lib test_spec_fixture_create_will_update -- --ignored --nocapture
 /// ```
 #[test]
+#[ignore = "manual fixture regeneration"]
 fn test_spec_fixture_create_will_update() {
     let current_hex = to_hex(SPEC_XDR);
     write_fixture(&current_hex);

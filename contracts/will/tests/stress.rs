@@ -1,11 +1,13 @@
 //! Native-host load tests using the production index cap.
 
+use heirvia_will::{
+    Allocation, Beneficiary, WillContract, WillContractClient, WillError, WillStatus,
+};
 use soroban_sdk::{
     testutils::{Address as _, EnvTestConfig, Ledger},
     token::{StellarAssetClient, TokenClient},
     vec, Address, Env, Vec,
 };
-use heirvia_will::{Allocation, Beneficiary, WillContract, WillContractClient, WillError, WillStatus};
 
 const DAY: u64 = 86_400;
 

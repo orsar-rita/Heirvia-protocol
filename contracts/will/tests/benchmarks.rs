@@ -1,14 +1,14 @@
 //! Run with `cargo test -p heirvia-will --test benchmarks -- --nocapture`.
+use heirvia_will::{
+    ActionLogScope, Allocation, Beneficiary, GuardianSpec, GuardianVoteReason, WillContract,
+    WillContractClient, WillStatus, MAX_BENEFICIARIES,
+};
 use soroban_sdk::{
     testutils::{Address as _, IssuerFlags, Ledger},
     token::StellarAssetClient,
     vec,
     xdr::ToXdr,
     Address, Bytes, Env, Vec,
-};
-use heirvia_will::{
-    ActionLogScope, Allocation, Beneficiary, GuardianSpec, GuardianVoteReason, WillContract,
-    WillContractClient, WillStatus, MAX_BENEFICIARIES,
 };
 
 const DAY: u64 = 86_400;

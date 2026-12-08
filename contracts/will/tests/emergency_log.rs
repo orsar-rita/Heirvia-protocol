@@ -1,11 +1,11 @@
 //! Integration coverage for the append-only emergency action log.
 
+use heirvia_will::{Allocation, Beneficiary, WillContract, WillContractClient};
 use soroban_sdk::{
     testutils::{Address as _, Ledger},
     token::StellarAssetClient,
     vec, Address, Env, Vec,
 };
-use heirvia_will::{Allocation, Beneficiary, WillContract, WillContractClient};
 
 const DAY: u64 = 86_400;
 
