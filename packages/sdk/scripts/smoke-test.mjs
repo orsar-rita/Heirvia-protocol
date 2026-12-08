@@ -1,4 +1,4 @@
-import { execSync } from 'node:child_process';
+import { execSync, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -138,7 +138,20 @@ console.log('Browser bundler smoke test passed.');
   fs.writeFileSync(path.join(tempDir, 'test-browser.mjs'), browserScript);
   execSync('node test-browser.mjs', { cwd: tempDir, stdio: 'inherit' });
 
-  console.log('All smoke tests passed successfully!');
+  // Exercise the current root in both module systems before adding optional peers.
+  const run = (args) => execFileSync(process.execPath, args, { cwd: tempDir, stdio: 'inherit' });
+  run(['--input-type=module', '-e', "import {HeirviaClient,WhitelistClient} from '@heirvia/sdk'; if (!HeirviaClient || !WhitelistClient) process.exit(1)"]);
+  run(['-e', "if (!require('@heirvia/sdk').HeirviaClient) process.exit(1)"]);
+  const reactVersion = JSON.parse(fs.readFileSync(path.join(rootDir, 'node_modules/react/package.json'))).version;
+  execFileSync('npm', ['install', '--no-save', '--prefer-offline', tarballPath, 'react@' + reactVersion], {cwd: tempDir, stdio: 'inherit'});
+  run(['--input-type=module', '-e', "import {useProtocolWill} from '@heirvia/sdk/react'; if (typeof useProtocolWill !== 'function') process.exit(1)"]);
+  run(['-e', "if (!require('@heirvia/sdk/react').useProtocolWill) process.exit(1)"]);
+  const readme = fs.readFileSync(path.join(rootDir, 'README.md'), 'utf8');
+  const example = readme.match(/`{3}ts\n([\s\S]+?)\n`{3}/)[1];
+  fs.writeFileSync(path.join(tempDir, 'example.ts'), example);
+  run([path.join(rootDir, 'node_modules/typescript/bin/tsc'), '--strict', '--noEmit', '--skipLibCheck',
+    '--target', 'ES2022', '--module', 'NodeNext', 'example.ts']);
+  console.log('Verified packed clients, optional React exports and SDK README example.');
 } finally {
   fs.rmSync(tempDir, { recursive: true, force: true });
   if (fs.existsSync(tarballPath)) {
