@@ -27,7 +27,7 @@ describe('Dependency/Supply-Chain Audit Workflow', () => {
     });
 
     it('npm audit should be part of CI workflow', () => {
-      const githubWorkflowsPath = path.join(projectRoot, '.github', 'workflows');
+      const githubWorkflowsPath = path.join(projectRoot, '..', '..', '.github', 'workflows');
       const workflowFiles = fs
         .readdirSync(githubWorkflowsPath)
         .filter((f) => f.endsWith('.yml') || f.endsWith('.yaml'));
@@ -43,12 +43,12 @@ describe('Dependency/Supply-Chain Audit Workflow', () => {
 
   describe.skip('dependabot configuration', () => {
     it('dependabot.yml should exist in .github directory', () => {
-      const dependabotPath = path.join(projectRoot, '.github', 'dependabot.yml');
+      const dependabotPath = path.join(projectRoot, '..', '..', '.github', 'dependabot.yml');
       expect(fs.existsSync(dependabotPath)).toBe(true);
     });
 
     it('dependabot.yml should have valid YAML structure', () => {
-      const dependabotPath = path.join(projectRoot, '.github', 'dependabot.yml');
+      const dependabotPath = path.join(projectRoot, '..', '..', '.github', 'dependabot.yml');
       const content = fs.readFileSync(dependabotPath, 'utf-8');
 
       // Basic validation: should contain version and updates
@@ -57,7 +57,7 @@ describe('Dependency/Supply-Chain Audit Workflow', () => {
     });
 
     it('dependabot.yml should configure npm package updates', () => {
-      const dependabotPath = path.join(projectRoot, '.github', 'dependabot.yml');
+      const dependabotPath = path.join(projectRoot, '..', '..', '.github', 'dependabot.yml');
       const content = fs.readFileSync(dependabotPath, 'utf-8');
 
       // Should mention npm or package-ecosystem
@@ -65,7 +65,7 @@ describe('Dependency/Supply-Chain Audit Workflow', () => {
     });
 
     it('dependabot.yml should specify update schedule', () => {
-      const dependabotPath = path.join(projectRoot, '.github', 'dependabot.yml');
+      const dependabotPath = path.join(projectRoot, '..', '..', '.github', 'dependabot.yml');
       const content = fs.readFileSync(dependabotPath, 'utf-8');
 
       // Should have schedule configuration
@@ -94,17 +94,17 @@ describe('Dependency/Supply-Chain Audit Workflow', () => {
 
   describe('CI/CD audit integration', () => {
     it('project should have GitHub Actions workflows', () => {
-      const githubPath = path.join(projectRoot, '.github');
+      const githubPath = path.join(projectRoot, '..', '..', '.github');
       expect(fs.existsSync(githubPath)).toBe(true);
     });
 
     it('.github directory should contain workflows folder', () => {
-      const workflowsPath = path.join(projectRoot, '.github', 'workflows');
+      const workflowsPath = path.join(projectRoot, '..', '..', '.github', 'workflows');
       expect(fs.existsSync(workflowsPath)).toBe(true);
     });
 
     it('at least one workflow file should exist', () => {
-      const workflowsPath = path.join(projectRoot, '.github', 'workflows');
+      const workflowsPath = path.join(projectRoot, '..', '..', '.github', 'workflows');
       if (fs.existsSync(workflowsPath)) {
         const files = fs.readdirSync(workflowsPath);
         expect(files.length).toBeGreaterThan(0);
@@ -125,7 +125,7 @@ describe('Dependency/Supply-Chain Audit Workflow', () => {
     });
 
     it('the npm audit CI step is not configured to ignore failures', () => {
-      const githubWorkflowsPath = path.join(projectRoot, '.github', 'workflows');
+      const githubWorkflowsPath = path.join(projectRoot, '..', '..', '.github', 'workflows');
       const workflowFiles = fs
         .readdirSync(githubWorkflowsPath)
         .filter((f) => f.endsWith('.yml') || f.endsWith('.yaml'));
