@@ -1,8 +1,8 @@
 [package]
 name = "will"
 version = "1.4.0"
-edition = "2021"
-license = "MIT"
+edition.workspace = true
+license.workspace = true
 description = "SoroWill: trustless on-chain inheritance and dead man's switch protocol for Stellar Soroban"
 repository = "https://github.com/SoroWill/sorowill-contracts"
 
@@ -15,8 +15,6 @@ soroban-sdk = { workspace = true }
 # Only pulled in by the `fuzzing` feature, for deriving `Arbitrary` on the
 # fuzz harness input types.
 arbitrary = { version = "1", features = ["derive"], optional = true }
-# Ed25519 signature verification for critical operations (issue #778).
-ed25519-dalek = { version = "2", default-features = false, features = ["alloc"] }
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }
