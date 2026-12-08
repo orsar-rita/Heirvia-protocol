@@ -23,7 +23,7 @@ For example: `feat/42-guardian-quorum-check` or `fix/17-checkin-deadline-roundin
 
 - Your PR description must reference the issue it resolves (e.g. `Closes #42`).
 - Complete the [Before opening a PR](#before-opening-a-pr) checklist before requesting review.
-- Add or update unit tests for any behavior change in `contracts/will/src/test.rs`.
+- Add or update unit tests for any behavior change in `an active contract test module`.
 - If you change validation rules or add an entry point, extend the fuzzing
   harness too — see [docs/FUZZING.md](./docs/FUZZING.md#adding-a-target).
 - If your PR changes contract behavior (new entrypoint, validation change,
@@ -31,7 +31,7 @@ For example: `feat/42-guardian-quorum-check` or `fix/17-checkin-deadline-roundin
   [CHANGELOG.md](./CHANGELOG.md) describing it in the "Added" / "Changed" /
   "Fixed" section that fits. Pure docs/tooling/test-only PRs don't need one.
 - If your PR adds a new `WillError` variant, add a row for it to the
-  [error code table in the README](./README.md#error-codes) in the same PR —
+  [compiled contract interface](spec/current/will.json) in the same PR —
   don't let the table and `contracts/will/src/errors.rs` drift apart.
 - If your PR changes a public entry-point signature or a shared type
   (`Will`, `Beneficiary`, `Guardian`, `WillStatus`, `WillError`, ...), bump
@@ -73,13 +73,6 @@ Run it locally before opening a PR:
 ```sh
 ./.github/scripts/check-contract-version.sh
 ```
-
-CI runs the same check on every PR (see the "Verify CONTRACT_VERSION matches
-git version tag" step in
-[.github/workflows/test.yml](./.github/workflows/test.yml)), so a PR that
-changes contract behavior without bumping `CONTRACT_VERSION`
-fails before it can be merged. This prevents the source constant from drifting
-away from the deployed contract version when deployment steps are skipped.
 
 ## Storage schema versioning
 
@@ -128,36 +121,9 @@ since `migrate_will` is opt-in.
 
 ## Before opening a PR
 
-Run every command used by the [Test CI workflow](./.github/workflows/test.yml) and confirm it succeeds:
+Run `just setup` and `just verify` from the root. SDK changes should retain the TypeScript declarations, ESM and CommonJS exports, React subpath and clean consumer smoke test. Use a disposable local Stellar network for RPC integration and keep private signing material out of fixtures. Add contract tests for ledger-time boundaries and SDK tests for encoding or decoding changes.
 
-- [ ] `cargo fmt --all -- --check`
-- [ ] `cargo clippy --all-targets -- -D warnings`
-- [ ] `cargo test --workspace`
-- [ ] `cargo build --workspace --release --target wasm32v1-none`
-- [ ] `./.github/scripts/check-contract-version.sh`
-- [ ] Confirm the Test workflow is green on the PR.
-
-## Local setup
-
-See the [README](./README.md#local-setup) for toolchain installation and how to run the test suite.
-
-## Task runner (just)
-
-This repo ships a [`justfile`](./justfile) with shortcuts for the commands
-above, so you don't have to remember or copy them by hand. Install
-[`just`](https://github.com/casey/just#installation), then:
-
-```bash
-just --list    # see every available recipe
-just lint      # cargo clippy --all-targets -- -D warnings
-just test      # cargo test --workspace
-just build     # cargo build --workspace --release --target wasm32v1-none
-just fmt       # cargo fmt --all
-just ci        # runs lint, test, and build in order — the full "Before opening a PR" checklist above in one command
-```
-
-If you don't have `just` installed, the raw `cargo` commands in
-[Before opening a PR](#before-opening-a-pr) work identically.
+For tooling changes, exercise the documented command from a clean checkout. For interface changes, run `just spec-generate` and review both generated clients and the operation inventory. For documentation, check relative links and compile TypeScript examples against the packed SDK.
 
 ## Cargo.lock policy
 
