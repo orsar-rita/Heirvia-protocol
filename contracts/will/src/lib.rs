@@ -899,10 +899,7 @@ impl WillContract {
                 &env.current_contract_address(),
                 amount,
             );
-            // Duplicates were rejected above, so this is a plain insert; the
-            // additive accumulation is kept so the intent stays explicit.
-            let prev = balances.get(token_addr.clone()).unwrap_or(0);
-            balances.set(token_addr, checked_balance_add(&env, prev, amount));
+            balances.set(token_addr, amount);
         }
 
         // Fixed amounts are denominated in the will's primary token, which is
