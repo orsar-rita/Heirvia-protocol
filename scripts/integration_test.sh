@@ -39,7 +39,7 @@ cleanup() {
 trap cleanup EXIT
 
 log "Building contract for wasm32v1-none (release)"
-cargo build --package will --release --target wasm32v1-none
+stellar contract build --package will --locked
 
 if [ ! -f "$WASM_PATH" ]; then
   echo "Expected wasm artifact not found at $WASM_PATH" >&2

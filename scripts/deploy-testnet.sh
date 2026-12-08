@@ -56,7 +56,7 @@ echo "==> Checking CONTRACT_VERSION is consistent with Cargo.toml before buildin
 "$ROOT_DIR/.github/scripts/check-contract-version.sh"
 
 echo "==> Building contract for wasm32v1-none (release)"
-cargo build --package will --release --target wasm32v1-none
+stellar contract build --package will --locked
 
 if [[ ! -f "$WASM_PATH" ]]; then
   echo "error: expected wasm artifact at $WASM_PATH, but it was not produced" >&2

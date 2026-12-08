@@ -23,7 +23,7 @@ lint:
 
 # Build the contract for the wasm32v1-none target in release mode.
 build:
-    cargo build --workspace --release --target wasm32v1-none
+    stellar contract build --locked
 
 # Format all Rust source in the workspace.
 fmt:
