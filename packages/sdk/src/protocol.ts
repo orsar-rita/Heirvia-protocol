@@ -7,3 +7,4 @@ export { HeirviaError } from './errors';
 export * from './adapters';
 export { FreighterWalletAdapter, WalletConnectWalletAdapter, MultisigWalletAdapter } from './wallet';
 export type { WalletAdapter } from './wallet';
+export { walletOptions } from './protocolWallet';
