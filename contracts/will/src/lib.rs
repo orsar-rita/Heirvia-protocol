@@ -435,7 +435,7 @@ mod issue_628_test;
 #[cfg(test)]
 mod issue_630_test;
 #[cfg(test)]
-mod issue_740_test;
+mod guardian_vote_expiry_test;
 #[cfg(test)]
 mod property_invariants_test;
 #[cfg(test)]
