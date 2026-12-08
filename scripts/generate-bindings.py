@@ -21,6 +21,11 @@ def render(wasm, directory):
     declarations = declarations.split("export class Client extends ContractClient")[0]
     declarations = re.sub(r"/\*\*.*?\*/", "", declarations, flags=re.S)
     declarations = re.sub(r"\n\s*\n", "\n", declarations).strip()
+    # stellar-sdk 16 decodes Soroban maps as ordered key/value pairs.
+    declarations = declarations.replace("Map<string, i128>", "Array<[string, i128]>")
+    declarations = declarations.replace("export interface Client {", "export interface Methods {")
+    methods = re.findall(r"^  (\w+): \(.*=> Promise<AssembledTransaction", declarations, re.M)
+    fields = "".join(f'  declare readonly {name}: Methods["{name}"];\n' for name in methods)
     entries = json.loads(re.search(r"new ContractSpec\((\[.*?\])\)", source, re.S)[1])
     types = [name for name in ["AssembledTransaction", "MethodOptions", "Option",
              "u32", "u64", "u128", "i32", "i64", "i128", "Timepoint", "Duration"]
@@ -30,7 +35,7 @@ def render(wasm, directory):
             + imports + 'import { Client as ContractClient, Spec } from "@stellar/stellar-sdk/contract";\n'
             + 'import type { ClientOptions, ' + ', '.join(types) + ' } from "@stellar/stellar-sdk/contract";\n\n'
             + declarations + '\n\nexport const entries = ' + json.dumps(entries, indent=2)
-            + ';\n\nexport class Client extends ContractClient {\n'
+            + ';\n\nexport class Client extends ContractClient {\n' + fields +
               '  constructor(options: ClientOptions) {\n    super(new Spec(entries), options);\n  }\n}\n')
 
 

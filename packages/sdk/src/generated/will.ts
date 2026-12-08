@@ -13,7 +13,7 @@ actor: Option<string>;
 }
 export interface Will {
 balance: i128;
-balances: Map<string, i128>;
+balances: Array<[string, i128]>;
 beneficiaries: Array<Beneficiary>;
 checkin_period_days: u64;
 confirmation_deadline: Option<u64>;
@@ -174,7 +174,7 @@ export interface GuardianVoteRecord {
   reason: GuardianVoteReason;
   timestamp: u64;
 }
-export interface Client {
+export interface Methods {
   top_up: ({will_id, owner, token, amount}: {will_id: u64, owner: string, token: string, amount: i128}, options?: MethodOptions) => Promise<AssembledTransaction<null>>
   check_in: ({will_id, caller}: {will_id: u64, caller: string}, options?: MethodOptions) => Promise<AssembledTransaction<null>>
   get_will: ({will_id}: {will_id: u64}, options?: MethodOptions) => Promise<AssembledTransaction<Will>>
@@ -307,6 +307,59 @@ export const entries = [
 ];
 
 export class Client extends ContractClient {
+  declare readonly top_up: Methods["top_up"];
+  declare readonly check_in: Methods["check_in"];
+  declare readonly get_will: Methods["get_will"];
+  declare readonly get_wills: Methods["get_wills"];
+  declare readonly clone_will: Methods["clone_will"];
+  declare readonly close_will: Methods["close_will"];
+  declare readonly split_will: Methods["split_will"];
+  declare readonly cancel_will: Methods["cancel_will"];
+  declare readonly create_will: Methods["create_will"];
+  declare readonly merge_wills: Methods["merge_wills"];
+  declare readonly archive_will: Methods["archive_will"];
+  declare readonly confirm_will: Methods["confirm_will"];
+  declare readonly migrate_will: Methods["migrate_will"];
+  declare readonly set_delegate: Methods["set_delegate"];
+  declare readonly trigger_will: Methods["trigger_will"];
+  declare readonly batch_check_in: Methods["batch_check_in"];
+  declare readonly update_periods: Methods["update_periods"];
+  declare readonly get_owner_stats: Methods["get_owner_stats"];
+  declare readonly get_will_status: Methods["get_will_status"];
+  declare readonly get_will_history: Methods["get_will_history"];
+  declare readonly guardian_trigger: Methods["guardian_trigger"];
+  declare readonly reveal_and_claim: Methods["reveal_and_claim"];
+  declare readonly update_guardians: Methods["update_guardians"];
+  declare readonly emergency_checkin: Methods["emergency_checkin"];
+  declare readonly batch_create_wills: Methods["batch_create_wills"];
+  declare readonly get_protocol_stats: Methods["get_protocol_stats"];
+  declare readonly get_wills_by_owner: Methods["get_wills_by_owner"];
+  declare readonly batch_check_in_each: Methods["batch_check_in_each"];
+  declare readonly get_triggered_wills: Methods["get_triggered_wills"];
+  declare readonly release_inheritance: Methods["release_inheritance"];
+  declare readonly retry_failed_payout: Methods["retry_failed_payout"];
+  declare readonly accept_guardian_role: Methods["accept_guardian_role"];
+  declare readonly audit_protocol_stats: Methods["audit_protocol_stats"];
+  declare readonly cancel_guardian_vote: Methods["cancel_guardian_vote"];
+  declare readonly get_contract_version: Methods["get_contract_version"];
+  declare readonly reject_guardian_role: Methods["reject_guardian_role"];
+  declare readonly renounce_beneficiary: Methods["renounce_beneficiary"];
+  declare readonly update_beneficiaries: Methods["update_beneficiaries"];
+  declare readonly update_will_settings: Methods["update_will_settings"];
+  declare readonly get_emergency_actions: Methods["get_emergency_actions"];
+  declare readonly get_owner_status_page: Methods["get_owner_status_page"];
+  declare readonly get_will_history_page: Methods["get_will_history_page"];
+  declare readonly repair_protocol_stats: Methods["repair_protocol_stats"];
+  declare readonly set_guardian_cooldown: Methods["set_guardian_cooldown"];
+  declare readonly add_hashed_beneficiary: Methods["add_hashed_beneficiary"];
+  declare readonly get_time_until_deadline: Methods["get_time_until_deadline"];
+  declare readonly guardian_cancel_trigger: Methods["guardian_cancel_trigger"];
+  declare readonly get_guardian_vote_expiry: Methods["get_guardian_vote_expiry"];
+  declare readonly get_guardian_vote_status: Methods["get_guardian_vote_status"];
+  declare readonly get_wills_by_beneficiary: Methods["get_wills_by_beneficiary"];
+  declare readonly set_guardian_vote_expiry: Methods["set_guardian_vote_expiry"];
+  declare readonly update_guardians_weighted: Methods["update_guardians_weighted"];
+  declare readonly get_wills_by_owner_and_status: Methods["get_wills_by_owner_and_status"];
   constructor(options: ClientOptions) {
     super(new Spec(entries), options);
   }

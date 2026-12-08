@@ -2,7 +2,7 @@
 import { Client as ContractClient, Spec } from "@stellar/stellar-sdk/contract";
 import type { ClientOptions, AssembledTransaction, MethodOptions } from "@stellar/stellar-sdk/contract";
 
-export interface Client {
+export interface Methods {
   add: ({beneficiary}: {beneficiary: string}, options?: MethodOptions) => Promise<AssembledTransaction<boolean>>
   remove: ({beneficiary}: {beneficiary: string}, options?: MethodOptions) => Promise<AssembledTransaction<boolean>>
   contains: ({beneficiary}: {beneficiary: string}, options?: MethodOptions) => Promise<AssembledTransaction<boolean>>
@@ -17,6 +17,9 @@ export const entries = [
 ];
 
 export class Client extends ContractClient {
+  declare readonly add: Methods["add"];
+  declare readonly remove: Methods["remove"];
+  declare readonly contains: Methods["contains"];
   constructor(options: ClientOptions) {
     super(new Spec(entries), options);
   }
