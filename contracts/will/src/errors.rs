@@ -13,7 +13,7 @@ pub enum ErrorCategory {
     System,
 }
 
-/// Errors returned by the SoroWill contract.
+/// Errors returned by the Heirvia Protocol contract.
 ///
 /// Every error variant is surfaced to callers as a `#[contracterror]` so that
 /// SDK and client code can match on a stable numeric code instead of parsing

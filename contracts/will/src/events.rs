@@ -4,10 +4,10 @@
 // separate effort, not a side effect of a merge-damage cleanup.
 #![allow(deprecated)]
 
-//! Contract events published by SoroWill.
+//! Contract events published by Heirvia Protocol.
 //!
 //! Every state-changing entry point publishes exactly one event so that
-//! off-chain indexers (such as the SoroWill SDK/app) can reconstruct will
+//! off-chain indexers (such as the Heirvia Protocol SDK/app) can reconstruct will
 //! history without re-simulating transactions. That includes the guardian
 //! consent transitions ([`guardian_accepted_role`] and
 //! [`guardian_rejected_role`]) and guardian voting activity

@@ -8,7 +8,7 @@
 //!
 //! Run with:
 //! ```text
-//! cargo test -p will gas_benchmark -- --nocapture
+//! cargo test -p heirvia-will gas_benchmark -- --nocapture
 //! ```
 //!
 //! Hot paths (highest cost, see `report_hot_paths`):

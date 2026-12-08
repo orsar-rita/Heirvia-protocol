@@ -18,7 +18,7 @@
 //! When you intentionally change the `create_will` signature, run:
 //!
 //! ```text
-//! cargo test -p will --lib test_spec_fixture_create_will_update -- --nocapture
+//! cargo test -p heirvia-will --lib test_spec_fixture_create_will_update -- --nocapture
 //! ```
 //!
 //! That test prints the new hex and writes it into the fixture file. Commit
@@ -80,7 +80,7 @@ fn test_spec_fixture_create_will() {
          the checked-in fixture.\n\
          \n\
          If this change is intentional, run:\n\
-         \n  cargo test -p will --lib test_spec_fixture_create_will_update -- --nocapture\n\
+         \n  cargo test -p heirvia-will --lib test_spec_fixture_create_will_update -- --nocapture\n\
          \n\
          to update the fixture, then commit the updated \
          src/fixtures/create_will_spec.txt alongside your code change.\n\
@@ -94,7 +94,7 @@ fn test_spec_fixture_create_will() {
 /// explicitly after an intentional signature change to regenerate the fixture:
 ///
 /// ```text
-/// cargo test -p will --lib test_spec_fixture_create_will_update -- --nocapture
+/// cargo test -p heirvia-will --lib test_spec_fixture_create_will_update -- --nocapture
 /// ```
 #[test]
 fn test_spec_fixture_create_will_update() {

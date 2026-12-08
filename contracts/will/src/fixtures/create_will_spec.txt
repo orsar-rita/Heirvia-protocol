@@ -16,7 +16,7 @@
 # When you intentionally change the `create_will` signature (new parameter,
 # type change, rename), update this fixture by running:
 #
-#   cargo test -p will --lib test_spec_fixture_create_will_update -- --nocapture
+#   cargo test -p heirvia-will --lib test_spec_fixture_create_will_update -- --nocapture
 #
 # That test prints the new hex to stdout and writes it here automatically.
 # Commit both the code change and the updated fixture in the same PR so
