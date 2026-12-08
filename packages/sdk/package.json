@@ -45,7 +45,8 @@
   "files": [
     "dist",
     "MIGRATION.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "LEGACY-MIGRATION.md"
   ],
   "sideEffects": false,
   "scripts": {

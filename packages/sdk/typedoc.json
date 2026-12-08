@@ -1,5 +1,8 @@
 {
-  "entryPoints": ["src/index.ts"],
+  "entryPoints": [
+    "src/protocol.ts",
+    "src/react/index.ts"
+  ],
   "out": "docs/api",
   "name": "@heirvia/sdk API Reference",
   "readme": "none",
@@ -15,11 +18,5 @@
     "Utilities",
     "Errors",
     "*"
-  ],
-  "navigationLinks": {
-    "GitHub": "https://github.com/SoroWill/sorowill-sdk",
-    "npm": "https://www.npmjs.com/package/@heirvia/sdk"
-  },
-  "gitRevision": "main",
-  "sourceLinkTemplate": "https://github.com/SoroWill/sorowill-sdk/blob/{gitRevision}/{path}#L{line}"
+  ]
 }
