@@ -5,12 +5,19 @@ on:
     branches: [main]
     paths:
       - 'contracts/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
       - '.github/workflows/audit.yml'
   pull_request:
     paths:
       - 'contracts/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
       - '.github/workflows/audit.yml'
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   compliance:
@@ -35,7 +42,7 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target
-          key: ${{ runner.os }}-cargo-${{ hashFiles('contracts/will/Cargo.lock') }}
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
           restore-keys: |
             ${{ runner.os }}-cargo-
 
@@ -43,13 +50,13 @@ jobs:
         run: cargo fmt --all -- --check
 
       - name: Clippy (deny warnings)
-        run: cargo clippy --all-targets -- -D warnings
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
 
       - name: Compliance tests
         run: cargo test --all-targets compliance
 
       - name: Full test suite
-        run: cargo test --all-targets
+        run: cargo test --locked --workspace --all-targets
 
       - name: Audit documentation present
         run: |
