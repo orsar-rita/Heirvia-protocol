@@ -1,0 +1,21 @@
+name: Compiled contract integration
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: extractions/setup-just@v3
+      - run: cargo install --locked stellar-cli --version 28.0.0
+      - run: just sdk-install
+      - run: just spec-check
+      - run: just integration-host
+      - run: just integration-test

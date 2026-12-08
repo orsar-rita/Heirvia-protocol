@@ -1,0 +1,89 @@
+[
+  {
+    "event_v0": {
+      "data_format": "map",
+      "doc": "",
+      "lib": "",
+      "name": "MembershipChanged",
+      "params": [
+        {
+          "doc": "",
+          "location": "topic_list",
+          "name": "beneficiary",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "location": "data",
+          "name": "allowed",
+          "type": "bool"
+        }
+      ],
+      "prefix_topics": [
+        "membership_changed"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Adds a beneficiary. Returns true when membership changes.",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "beneficiary",
+          "type": "address"
+        }
+      ],
+      "name": "add",
+      "outputs": [
+        "bool"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Removes a beneficiary. Returns true when membership changes.",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "beneficiary",
+          "type": "address"
+        }
+      ],
+      "name": "remove",
+      "outputs": [
+        "bool"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "beneficiary",
+          "type": "address"
+        }
+      ],
+      "name": "contains",
+      "outputs": [
+        "bool"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "admin",
+          "type": "address"
+        }
+      ],
+      "name": "__constructor",
+      "outputs": []
+    }
+  }
+]

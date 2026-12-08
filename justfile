@@ -42,11 +42,11 @@ lint:
 audit:
     cargo audit --file Cargo.lock --deny warnings
 
-spec-generate: contracts-build
-    python3 scripts/generate-bindings.py
+spec-generate:
+    scripts/export-spec.sh
 
-spec-check: contracts-build
-    python3 scripts/generate-bindings.py --check
+spec-check:
+    scripts/export-spec.sh --check
 
 integration-host: contracts-build sdk-build
     HEIRVIA_WILL_WASM="$PWD/target/wasm32v1-none/release/heirvia_will.deploy.wasm" cargo test --locked -p heirvia-will --test sdk_wasm -- --ignored

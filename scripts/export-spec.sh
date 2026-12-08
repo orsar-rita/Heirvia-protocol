@@ -1,85 +1,19 @@
 #!/usr/bin/env bash
-# Builds the release wasm and exports the contract's embedded spec
-# (function signatures, Will/Beneficiary/Guardian/WillStatus/WillError
-# types) as a versioned JSON file under spec/.
-#
-# Usage:
-#   scripts/export-spec.sh           write spec/will-v<version>.json
-#   scripts/export-spec.sh --check   verify the committed snapshot is current
-#
-# --check exports to a temporary file and compares it against the committed
-# snapshot. It exits non-zero when they differ, or when no snapshot exists for
-# the crate version currently declared — the case where a public signature
-# changed and the version was bumped but the export step was skipped.
-#
-# Requires: cargo, the wasm32v1-none target, Stellar CLI >= 25.2.0, and jq.
-#
-# STELLAR_BIN overrides the exporter binary (used by the tests).
+# Historical spec/will-v*.json snapshots are immutable. Export both current ABIs.
 set -euo pipefail
-
-repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$repo_root"
-
-check_mode=0
-if [[ "${1:-}" == "--check" ]]; then
-  check_mode=1
-elif [[ -n "${1:-}" ]]; then
-  echo "Unknown argument: $1" >&2
-  echo "Usage: scripts/export-spec.sh [--check]" >&2
-  exit 2
-fi
-
-version="$(cargo metadata --no-deps --format-version 1 \
-  | jq -r '.packages[] | select(.name=="heirvia-will") | .version')"
-
-wasm_path="${CARGO_TARGET_DIR:-target}/wasm32v1-none/release/heirvia_will.wasm"
-out_path="spec/will-v${version}.json"
-stellar_bin="${STELLAR_BIN:-stellar}"
-
-echo "Building will contract (release, wasm32v1-none)..."
-"${stellar_bin}" contract build --package heirvia-will --locked
-
-if [[ "${check_mode}" -eq 0 ]]; then
-  echo "Exporting spec to ${out_path}..."
-  "${stellar_bin}" contract info interface --wasm "${wasm_path}" --output json \
-    | jq . > "${out_path}"
-  echo "Done. Diff ${out_path} against the previous version to review drift."
-  exit 0
-fi
-
-# ── --check ──────────────────────────────────────────────────────────────────
-
-if [[ ! -f "${out_path}" ]]; then
-  echo "ERROR: ${out_path} does not exist." >&2
-  echo "contracts/will/Cargo.toml declares version ${version}, so a spec snapshot" >&2
-  echo "must be committed for it. Run scripts/export-spec.sh and commit the result." >&2
-  exit 1
-fi
-
-tmp_dir="$(mktemp -d)"
-trap 'rm -rf "${tmp_dir}"' EXIT
-fresh_path="${tmp_dir}/will-v${version}.json"
-
-echo "Exporting current spec for comparison..."
-"${stellar_bin}" contract info interface --wasm "${wasm_path}" --output json \
-  | jq . > "${fresh_path}"
-
-# Compare parsed JSON rather than bytes, so formatting or key ordering from a
-# different stellar-cli build is not reported as a contract change.
-jq -S . "${out_path}" > "${tmp_dir}/committed.norm"
-jq -S . "${fresh_path}" > "${tmp_dir}/fresh.norm"
-
-if diff -q "${tmp_dir}/committed.norm" "${tmp_dir}/fresh.norm" >/dev/null; then
-  echo "OK: ${out_path} matches the compiled contract."
-  exit 0
-fi
-
-echo "ERROR: ${out_path} does not match the compiled contract." >&2
-echo "The public interface changed without a matching spec export." >&2
-echo >&2
-diff -u "${tmp_dir}/committed.norm" "${tmp_dir}/fresh.norm" >&2 || true
-echo >&2
-echo "Fix: if this is a public interface change, bump the version in" >&2
-echo "contracts/will/Cargo.toml, run scripts/export-spec.sh, and commit the" >&2
-echo "new file. Previously published spec files are never edited." >&2
-exit 1
+cd "$(dirname "$0")/.."
+case "${1:-}" in ''|--check) ;; *) exit 2 ;; esac
+stellar contract build --locked
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+mkdir -p spec/current
+for component in will beneficiary_whitelist; do
+  stellar contract info interface --wasm "target/wasm32v1-none/release/heirvia_$component.wasm" --output json |
+    jq -S . > "$work/$component.json"
+  if [[ "${1:-}" == --check ]]; then
+    diff -u "spec/current/$component.json" "$work/$component.json"
+  else
+    cp "$work/$component.json" "spec/current/$component.json"
+  fi
+done
+python3 scripts/generate-bindings.py "$@"
