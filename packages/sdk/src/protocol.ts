@@ -1,5 +1,5 @@
 export { HeirviaClient } from './HeirviaClient';
-export type { CreateWillInput } from './HeirviaClient';
+export type { CreateWillInput, WillDeposit } from './createWill';
 export { Client as WhitelistClient } from './generated/beneficiary_whitelist';
 export { WillError, GuardianConsent, GuardianVoteReason } from './generated/will';
 export type { Will, Allocation, Beneficiary, Guardian, WillStatus } from './generated/will';

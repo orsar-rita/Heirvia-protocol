@@ -3,7 +3,7 @@ import type { ClientOptions } from '@stellar/stellar-sdk/contract';
 import { Client } from './generated/will';
 import { HeirviaError } from './errors';
 
-export type CreateWillInput = Parameters<Client['create_will']>[0];
+import { normalizeWill, type WillDeposit } from './createWill';
 
 /** Current contract client. Each call returns a simulated transaction. */
 export class HeirviaClient extends Client {
@@ -14,7 +14,7 @@ export class HeirviaClient extends Client {
     super(options);
   }
 
-  createWill(input: CreateWillInput, options?: Parameters<Client['create_will']>[1]) {
-    return this.create_will(input, options);
+  createWill(input: WillDeposit, options?: Parameters<Client['create_will']>[1]) {
+    return this.create_will(normalizeWill(input), options);
   }
 }
