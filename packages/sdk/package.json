@@ -17,6 +17,11 @@
       "types": "./dist/react/index.d.ts",
       "import": "./dist/react/index.js",
       "require": "./dist/react/index.cjs"
+    },
+    "./legacy": {
+      "types": "./dist/legacy.d.ts",
+      "import": "./dist/legacy.js",
+      "require": "./dist/legacy.cjs"
     }
   },
   "files": [
@@ -36,7 +41,7 @@
     "prepublishOnly": "npm run typecheck && npm run build",
     "smoke-test": "node scripts/smoke-test.mjs",
     "docs:api": "typedoc",
-    "check:exports": "attw --pack . --profile node16 --ignore-rules cjs-resolves-to-esm,no-resolution"
+    "check:exports": "attw --pack . --profile node16"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^16.3.1"

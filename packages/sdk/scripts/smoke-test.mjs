@@ -35,7 +35,7 @@ import {
   HeirviaError,
   validateBeneficiaries,
   formatUSDC,
-} from '@heirvia/sdk';
+} from '@heirvia/sdk/legacy';
 // Skip react imports in this test as react is a peer dependency not installed without optional peers
 // import { useWill, useWillsByBeneficiary, useWillsByOwner } from '@heirvia/sdk/react';
 
@@ -74,7 +74,7 @@ const {
   HeirviaError,
   validateBeneficiaries,
   formatUSDC,
-} = require('@heirvia/sdk');
+} = require('@heirvia/sdk/legacy');
 // Skip react imports in this test as react is a peer dependency not installed without optional peers
 // const { useWill, useWillsByBeneficiary, useWillsByOwner } = require('@heirvia/sdk/react');
 
