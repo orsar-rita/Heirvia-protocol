@@ -5,7 +5,7 @@ use soroban_sdk::{
     token::{StellarAssetClient, TokenClient},
     vec, Address, Env, Vec,
 };
-use will::{Allocation, Beneficiary, WillContract, WillContractClient, WillError, WillStatus};
+use heirvia_will::{Allocation, Beneficiary, WillContract, WillContractClient, WillError, WillStatus};
 
 const DAY: u64 = 86_400;
 

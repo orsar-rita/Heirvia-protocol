@@ -1,9 +1,9 @@
 [package]
-name = "will"
+name = "heirvia-will"
 version = "1.4.0"
 edition.workspace = true
 license.workspace = true
-description = "SoroWill: trustless on-chain inheritance and dead man's switch protocol for Stellar Soroban"
+description = "Heirvia Protocol: trustless on-chain inheritance and dead man's switch protocol for Stellar Soroban"
 repository = "https://github.com/SoroWill/sorowill-contracts"
 
 [lib]
@@ -22,7 +22,7 @@ proptest = "1.5"
 
 [features]
 testutils = ["soroban-sdk/testutils"]
-# Exposes `will::fuzz_harness` to out-of-crate fuzzing front-ends (the
+# Exposes `heirvia_will::fuzz_harness` to out-of-crate fuzzing front-ends (the
 # cargo-fuzz targets under `fuzz/`). Enabling it links `std` and the Soroban
 # test host, so it must never be enabled for a wasm build. See docs/FUZZING.md.
 fuzzing = ["soroban-sdk/testutils", "dep:arbitrary"]
@@ -36,7 +36,7 @@ fuzzing = ["soroban-sdk/testutils", "dep:arbitrary"]
 # `docs/GAS_BENCHMARKS.md`.
 #
 # Run with:
-#   cargo test -p will --features gas-benchmarks --test gas_benchmarks -- --nocapture
+#   cargo test -p heirvia-will --features gas-benchmarks --test gas_benchmarks -- --nocapture
 #
 # The feature implies `testutils` because the benchmarks need the test host.
 gas-benchmarks = ["testutils"]

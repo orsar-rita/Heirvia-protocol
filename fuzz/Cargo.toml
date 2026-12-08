@@ -1,10 +1,10 @@
 [package]
-name = "will-fuzz"
+name = "heirvia-fuzz"
 version = "0.0.0"
 publish = false
 edition = "2021"
 license = "MIT"
-description = "cargo-fuzz targets for the SoroWill will contract"
+description = "cargo-fuzz targets for the Heirvia Protocol will contract"
 
 # Its own workspace: this crate needs a nightly toolchain and libFuzzer, and
 # must not be dragged into the stable `cargo test --workspace` build.
@@ -16,7 +16,7 @@ cargo-fuzz = true
 [dependencies]
 arbitrary = { version = "1", features = ["derive"] }
 libfuzzer-sys = "0.4"
-will = { path = "../contracts/will", features = ["fuzzing"] }
+heirvia-will = { path = "../contracts/will", features = ["fuzzing"] }
 
 # cargo-fuzz builds in release by default. Overflow checks and debug
 # assertions must stay on: an arithmetic overflow that silently wraps is a bug

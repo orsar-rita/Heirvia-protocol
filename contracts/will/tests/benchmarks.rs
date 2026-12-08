@@ -1,4 +1,4 @@
-//! Run with `cargo test -p will --test benchmarks -- --nocapture`.
+//! Run with `cargo test -p heirvia-will --test benchmarks -- --nocapture`.
 use soroban_sdk::{
     testutils::{Address as _, IssuerFlags, Ledger},
     token::StellarAssetClient,
@@ -6,7 +6,7 @@ use soroban_sdk::{
     xdr::ToXdr,
     Address, Bytes, Env, Vec,
 };
-use will::{
+use heirvia_will::{
     ActionLogScope, Allocation, Beneficiary, GuardianSpec, GuardianVoteReason, WillContract,
     WillContractClient, WillStatus, MAX_BENEFICIARIES,
 };

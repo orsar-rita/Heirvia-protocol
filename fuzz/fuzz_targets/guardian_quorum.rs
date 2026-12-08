@@ -14,7 +14,7 @@
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;
-use will::fuzz_harness::{run_guardian_quorum, GuardianQuorumInput};
+use heirvia_will::fuzz_harness::{run_guardian_quorum, GuardianQuorumInput};
 
 fuzz_target!(|input: GuardianQuorumInput| {
     run_guardian_quorum(&input);

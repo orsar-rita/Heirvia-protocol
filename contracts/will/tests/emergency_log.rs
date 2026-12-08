@@ -5,13 +5,13 @@ use soroban_sdk::{
     token::StellarAssetClient,
     vec, Address, Env, Vec,
 };
-use will::{Allocation, Beneficiary, WillContract, WillContractClient};
+use heirvia_will::{Allocation, Beneficiary, WillContract, WillContractClient};
 
 const DAY: u64 = 86_400;
 
 #[test]
 fn emergency_log_is_append_only_and_survives_will_archival() {
-    use will::{ActionLogScope, EmergencyAction};
+    use heirvia_will::{ActionLogScope, EmergencyAction};
 
     let env = Env::default();
     env.mock_all_auths();

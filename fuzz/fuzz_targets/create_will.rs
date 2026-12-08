@@ -16,7 +16,7 @@
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;
-use will::fuzz_harness::{run_create_will, CreateWillInput};
+use heirvia_will::fuzz_harness::{run_create_will, CreateWillInput};
 
 fuzz_target!(|input: CreateWillInput| {
     run_create_will(&input);

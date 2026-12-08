@@ -16,7 +16,7 @@
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;
-use will::fuzz_harness::{run_update_beneficiaries, UpdateBeneficiariesInput};
+use heirvia_will::fuzz_harness::{run_update_beneficiaries, UpdateBeneficiariesInput};
 
 fuzz_target!(|input: UpdateBeneficiariesInput| {
     run_update_beneficiaries(&input);
