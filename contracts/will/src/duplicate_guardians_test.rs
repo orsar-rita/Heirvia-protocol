@@ -7,22 +7,12 @@
 //! entry point calls and which reports [`WillError::DuplicateGuardian`]. These
 //! tests pin that behaviour on the creation and update entry points.
 
-use soroban_sdk::{testutils::Address as _, token::StellarAssetClient, vec, Address, Env};
+use soroban_sdk::{testutils::Address as _, vec, Address, Env};
 
-use crate::{Allocation, Beneficiary, GuardianSpec, WillContract, WillContractClient};
+use crate::{Allocation, Beneficiary, GuardianSpec, WillContractClient};
 
-fn setup(env: &Env) -> (WillContractClient, Address, Address) {
-    env.mock_all_auths();
-
-    let owner = Address::generate(env);
-    let sac = env.register_stellar_asset_contract_v2(owner.clone());
-    let token_address = sac.address();
-    StellarAssetClient::new(env, &token_address).mint(&owner, &1_000_000i128);
-
-    let contract_id = env.register(WillContract, ());
-    let client = WillContractClient::new(env, &contract_id);
-
-    (client, owner, token_address)
+fn setup(env: &Env) -> (WillContractClient<'_>, Address, Address) {
+    crate::test_support::funded_owner(env, 1_000_000)
 }
 
 fn beneficiaries(env: &Env) -> soroban_sdk::Vec<Beneficiary> {
@@ -77,7 +67,10 @@ fn create_will_rejects_duplicate_guardians() {
         &None,
         &0,
     );
-    assert!(result.is_err(), "duplicate guardian must be rejected at creation");
+    assert!(
+        result.is_err(),
+        "duplicate guardian must be rejected at creation"
+    );
 }
 
 /// A guardian list of distinct addresses is accepted (control case for #717).
@@ -86,11 +79,7 @@ fn create_will_accepts_distinct_guardians() {
     let env = Env::default();
     let (client, owner, token) = setup(&env);
 
-    let guardians = vec![
-        &env,
-        Address::generate(&env),
-        Address::generate(&env),
-    ];
+    let guardians = vec![&env, Address::generate(&env), Address::generate(&env)];
     let will_id = create_with_guardians(&env, &client, &owner, &token, guardians, 2);
     assert_eq!(client.get_will(&will_id).guardians.len(), 2);
 }
@@ -107,7 +96,10 @@ fn update_guardians_rejects_duplicates() {
     let guardian = Address::generate(&env);
     let duplicated = vec![&env, guardian.clone(), guardian.clone()];
     let result = client.try_update_guardians(&will_id, &owner, &duplicated);
-    assert!(result.is_err(), "duplicate guardian must be rejected on update");
+    assert!(
+        result.is_err(),
+        "duplicate guardian must be rejected on update"
+    );
 }
 
 /// `update_guardians_weighted` rejects a weighted list containing a duplicate

@@ -9,28 +9,18 @@
 
 use soroban_sdk::{
     testutils::{Address as _, Ledger},
-    token::StellarAssetClient,
     vec, Address, Env, Vec as SorobanVec,
 };
 
-use crate::{Allocation, Beneficiary, WillContract, WillContractClient};
+use crate::{Allocation, Beneficiary, WillContractClient};
 
 const DAY: u64 = 86_400;
-const MAX_PERIOD_DAYS: u64 = 3_650;
+use crate::MAX_PERIOD_DAYS;
+const MAX_GRACE_DAYS: u64 = MAX_PERIOD_DAYS - 1;
 
-fn setup(env: &Env) -> (WillContractClient, Address, Address) {
-    env.mock_all_auths();
+fn setup(env: &Env) -> (WillContractClient<'_>, Address, Address) {
     env.ledger().set_timestamp(1_700_000_000);
-
-    let owner = Address::generate(env);
-    let sac = env.register_stellar_asset_contract_v2(owner.clone());
-    let token_address = sac.address();
-    StellarAssetClient::new(env, &token_address).mint(&owner, &1_000_000i128);
-
-    let contract_id = env.register(WillContract, ());
-    let client = WillContractClient::new(env, &contract_id);
-
-    (client, owner, token_address)
+    crate::test_support::funded_owner(env, 1_000_000)
 }
 
 fn one_beneficiary(env: &Env) -> SorobanVec<Beneficiary> {
@@ -95,23 +85,30 @@ fn max_grace_period_release_boundary_is_exact() {
     let (client, owner, token) = setup(&env);
 
     let start = env.ledger().timestamp();
-    let will_id = create(&env, &client, &owner, &token, 90, MAX_PERIOD_DAYS);
+    let will_id = create(
+        &env,
+        &client,
+        &owner,
+        &token,
+        MAX_PERIOD_DAYS,
+        MAX_GRACE_DAYS,
+    );
 
     // Trigger exactly at the missed check-in deadline.
     env.ledger()
-        .with_mut(|l| l.timestamp = start + 90 * DAY);
-    client.trigger_will(&will_id);
+        .with_mut(|l| l.timestamp = start + MAX_PERIOD_DAYS * DAY);
+    client.trigger_will(&will_id, &None);
 
     let trigger_time = env.ledger().timestamp();
     assert_eq!(
         client.get_time_until_deadline(&will_id),
-        Some((MAX_PERIOD_DAYS * DAY) as i64),
+        Some((MAX_GRACE_DAYS * DAY) as i64),
         "full max grace window must remain right after trigger"
     );
 
     // Deadline second itself is not releasable.
     env.ledger()
-        .with_mut(|l| l.timestamp = trigger_time + MAX_PERIOD_DAYS * DAY);
+        .with_mut(|l| l.timestamp = trigger_time + MAX_GRACE_DAYS * DAY);
     assert!(
         client.try_release_inheritance(&will_id, &None).is_err(),
         "release must be refused at exactly the grace deadline"
@@ -119,7 +116,7 @@ fn max_grace_period_release_boundary_is_exact() {
 
     // One second later the grace period has elapsed.
     env.ledger()
-        .with_mut(|l| l.timestamp = trigger_time + MAX_PERIOD_DAYS * DAY + 1);
+        .with_mut(|l| l.timestamp = trigger_time + MAX_GRACE_DAYS * DAY + 1);
     client.release_inheritance(&will_id, &None);
 }
 
@@ -132,14 +129,13 @@ fn multiple_grace_extensions_use_final_value() {
     let (client, owner, token) = setup(&env);
 
     let start = env.ledger().timestamp();
-    let will_id = create(&env, &client, &owner, &token, 90, 7);
+    let will_id = create(&env, &client, &owner, &token, 366, 7);
 
     client.update_periods(&will_id, &owner, &None, &Some(30));
     client.update_periods(&will_id, &owner, &None, &Some(365));
 
-    env.ledger()
-        .with_mut(|l| l.timestamp = start + 90 * DAY);
-    client.trigger_will(&will_id);
+    env.ledger().with_mut(|l| l.timestamp = start + 366 * DAY);
+    client.trigger_will(&will_id, &None);
 
     assert_eq!(
         client.get_time_until_deadline(&will_id),

@@ -13,6 +13,20 @@ use soroban_sdk::{contract, contractimpl, contracttype, Address, Env};
 
 use crate::WillContractClient;
 
+/// Fund an owner and register a fresh will contract in the test environment.
+pub(crate) fn funded_owner(env: &Env, amount: i128) -> (WillContractClient<'_>, Address, Address) {
+    use soroban_sdk::{testutils::Address as _, token::StellarAssetClient};
+
+    env.mock_all_auths();
+    let owner = Address::generate(env);
+    let token = env
+        .register_stellar_asset_contract_v2(owner.clone())
+        .address();
+    StellarAssetClient::new(env, &token).mint(&owner, &amount);
+    let contract = env.register(crate::WillContract, ());
+    (WillContractClient::new(env, &contract), owner, token)
+}
+
 #[contracttype]
 #[derive(Clone)]
 enum DataKey {

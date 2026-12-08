@@ -425,6 +425,12 @@ mod deadline_precision;
 mod issue_531_534_test;
 // mod issue_486_489_test; // TODO: ContractEvents API
 #[cfg(test)]
+mod deposit_limit_test;
+#[cfg(test)]
+mod duplicate_guardians_test;
+#[cfg(test)]
+mod grace_deadline_test;
+#[cfg(test)]
 mod guardian_vote_expiry_test;
 #[cfg(test)]
 mod issue_572_575_test;
