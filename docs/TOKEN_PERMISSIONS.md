@@ -39,8 +39,10 @@ invocation, a multi-token `create_will` is all-or-nothing.
 Payouts (`release_inheritance`, `retry_failed_payout`, `reveal_and_claim`) move
 tokens **out of** the contract and need no owner allowance.
 
-## Not checked
+## Zero-decimal and custom-precision tokens
 
-The balance check does not prevent a token-level freeze, clawback, or
-authorization rule from blocking the transfer. Those still fail inside the token
-contract.
+`create_will` invokes `decimals()` solely as a read-only probe to reject addresses that do not implement SEP-41 (`WillError::InvalidToken`). The returned decimal count is discarded and `0` is accepted like any other value. All deposits, percentage shares, fixed allocations, and keeper bounties operate directly on integer base units (`i128`), leaving human-readable decimal formatting to client applications.
+
+## Not checked up front
+
+The pre-transfer balance check does not prevent a token-level freeze, clawback, missing trustline, or authorization flag on a beneficiary account from blocking an outbound payout. Soroban provides no host primitive to verify off-chain account funding or trustline readiness at will creation time. During `release_inheritance`, failed recipient transfers are isolated and recorded so remaining beneficiaries are still paid; once the recipient resolves the token authorization or trustline state, anyone can invoke `retry_failed_payout` for that `(will_id, token, recipient)` tuple.
