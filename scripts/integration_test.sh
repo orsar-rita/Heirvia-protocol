@@ -12,7 +12,7 @@ cleanup() {
 }
 trap cleanup EXIT
 docker run -d --rm --name "$name" -p 127.0.0.1::8000 stellar/quickstart@sha256:9db8f6d1632695a2563e97066b3bd61c3a93d3fd3c1900c21f32912a29f81f44 \
-  --local --protocol-version 28 --enable rpc >/dev/null
+  --local --protocol-version 29 --enable rpc >/dev/null
 started=true
 port="$(docker port "$name" 8000/tcp | cut -d: -f2)"
 base="http://127.0.0.1:$port"
@@ -32,7 +32,8 @@ if ! "$ready"; then
 fi
 "${cli[@]}" keys generate owner
 owner="$("${cli[@]}" keys address owner)"
-curl -fsS "$base/friendbot?addr=$owner" >/dev/null
+# Friendbot starts after RPC health and the standalone protocol upgrades.
+curl --retry 45 --retry-delay 2 --retry-max-time 120 -fsS "$base/friendbot?addr=$owner" >/dev/null
 args=(--source-account owner "${net[@]}")
 contract="$("${cli[@]}" contract deploy --wasm target/wasm32v1-none/release/heirvia_will.deploy.wasm "${args[@]}")"
 token="$("${cli[@]}" contract asset deploy --asset native "${args[@]}")"
