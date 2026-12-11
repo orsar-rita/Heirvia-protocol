@@ -197,6 +197,7 @@ fn check(condition: bool, input: &impl core::fmt::Debug, message: &str) {
 
 /// Every beneficiary currently on `will` must be able to find it via
 /// `get_wills_by_beneficiary`.
+#[cfg(test)]
 pub(crate) fn assert_beneficiaries_are_indexed(client: &WillContractClient, will: &Will) {
     for beneficiary in will.beneficiaries.iter() {
         assert!(
@@ -213,6 +214,7 @@ pub(crate) fn assert_beneficiaries_are_indexed(client: &WillContractClient, will
 /// None of `removed` may still find `will_id` via `get_wills_by_beneficiary`
 /// -- a removed beneficiary must not keep a stale claim in the reverse
 /// index.
+#[cfg(test)]
 pub(crate) fn assert_removed_beneficiaries_are_unindexed(
     client: &WillContractClient,
     will_id: u64,
@@ -232,6 +234,7 @@ pub(crate) fn assert_removed_beneficiaries_are_unindexed(
 /// The contract's on-chain balance of `token_address` must equal the amount
 /// `will` itself records as locked for that token -- the contract must
 /// actually hold what it says it holds.
+#[cfg(test)]
 pub(crate) fn assert_custody_matches_recorded_balance(
     token: &TokenClient,
     contract_address: &Address,
@@ -251,6 +254,7 @@ pub(crate) fn assert_custody_matches_recorded_balance(
 /// `Allocation` doc comment. Skipped entirely for a will with no
 /// percentage-typed beneficiaries: a pure-`FixedAmount` will has no such
 /// invariant to hold.
+#[cfg(test)]
 pub(crate) fn assert_percentage_shares_sum_to_10000(will: &Will) {
     let mut total: u128 = 0;
     let mut has_percentage = false;

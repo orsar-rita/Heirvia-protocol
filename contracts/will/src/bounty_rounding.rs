@@ -87,7 +87,7 @@ pub fn collect_dust(total: i128, shares: &[i128]) -> i128 {
 ///
 /// Returns the adjusted shares. When `shares` is empty the whole `total` is
 /// returned as a single dust entry so the caller can refund it to the owner.
-#[cfg(any(test, feature = "fuzzing"))]
+#[cfg(test)]
 pub fn distribute_with_dust(total: i128, shares: &[i128]) -> std::vec::Vec<i128> {
     let mut adjusted = shares.to_vec();
     let dust = collect_dust(total, shares);
